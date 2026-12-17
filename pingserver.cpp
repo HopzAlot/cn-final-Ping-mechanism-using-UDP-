@@ -167,10 +167,7 @@ int main(int argc, char *argv[]) {
                 if (drop) table_[idx].dropped++;
                 pthread_mutex_unlock(&table_lock);
 
-                if (drop) {
-                    printf("Drop %s %s\n", cname.c_str(), seq.c_str());
-                    fflush(stdout);
-                } else {
+                if (!drop) {
                     Reply *r = new Reply;
                     // echo back unchanged after the word ECHO
                     string rest(n > 5 ? buf + 5 : "");
